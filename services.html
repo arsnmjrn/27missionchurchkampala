@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Services — Mission Church Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ============================================================
+   SERVICES PAGE — MISSION CHURCH AFRICA
+   Edit sections marked with /* EDIT: ... */ comments
+  /* ============================================================ */
+
+:root {
+  --gold:#b8860b;--gold2:#d4a017;--gold-dark:#8b6508;
+  --cream:#faf8f3;--parchment:#f5f0e8;
+  --text:#1a1208;--text-dim:#4a3f2f;--text-mute:#8a7a6a;
+  --rim:#e8e0d0;--rim2:#c8b898;--crimson:#8b1a1a;
+  --transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+  --glow:0 20px 60px rgba(184,134,11,0.18);
+  --font-body:'Cormorant Garamond',Georgia,serif;
+  --font-ui:'Outfit',sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-ui);background:var(--cream);color:var(--text);}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+
+/* ── PAGE HERO ── */
+.page-hero{position:relative;height:440px;display:flex;align-items:flex-end;padding-bottom:70px;overflow:hidden;}
+.page-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.05);transition:transform 8s ease;}
+.page-hero:hover .page-hero-bg{transform:scale(1);}
+.page-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,6,2,0.88)0%,rgba(10,6,2,0.4)55%,transparent 100%);}
+.container{max-width:1240px;margin:0 auto;padding:0 32px;position:relative;z-index:2;}
+.breadcrumb{font-size:0.72rem;color:rgba(255,255,255,0.6);letter-spacing:0.1em;margin-bottom:12px;}
+.breadcrumb a{color:rgba(255,255,255,0.6);}.breadcrumb i{margin:0 6px;}
+.section-eyebrow{font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.section-eyebrow::before{content:'';width:28px;height:1px;background:currentColor;}
+h1{font-family:var(--font-body);font-size:3.2rem;color:white;line-height:1.1;font-weight:300;}
+.gradient-text{background:linear-gradient(135deg,var(--gold2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-title{font-family:var(--font-body);font-size:2.3rem;font-weight:300;line-height:1.15;margin-bottom:14px;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ui);font-weight:600;letter-spacing:0.1em;cursor:pointer;transition:var(--transition);border-radius:2px;border:none;}
+.btn-gold{background:linear-gradient(135deg,var(--gold-dark),var(--gold2));color:white;padding:12px 28px;font-size:0.75rem;box-shadow:0 4px 20px rgba(184,134,11,0.3);}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(184,134,11,0.45);}
+.btn-outline{background:transparent;border:1px solid var(--rim2);color:var(--text-dim);padding:12px 28px;font-size:0.75rem;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-dark);background:rgba(184,134,11,0.05);}
+
+/* ── SECTION ── */
+.section{padding:90px 0;}
+
+/* ── ORNAMENT ── */
+.ornament{display:flex;align-items:center;justify-content:center;gap:16px;margin:20px 0 52px;}
+.ornament::before,.ornament::after{content:'';flex:1;height:1px;background:linear-gradient(to right,transparent,var(--rim2));}
+.ornament::after{background:linear-gradient(to left,transparent,var(--rim2));}
+.ornament-icon{color:var(--gold);font-size:1rem;}
+
+/* ═══════════════════════════════════════════════════════════
+   SERVICE SCHEDULE CARDS
+   EDIT: Update time, day, name, description, location per card
+   ═══════════════════════════════════════════════════════════ */
+.schedule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:70px;}
+.sched-card{background:white;border:1px solid var(--rim);border-radius:8px;overflow:hidden;position:relative;
+  transition:transform 0.45s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.45s,border-color 0.3s;}
+.sched-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold-dark),var(--gold2));transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+.sched-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 30px 60px rgba(26,18,8,0.13),0 0 0 1px var(--gold);border-color:var(--gold);}
+.sched-card:hover::before{transform:scaleX(1);}
+.sched-card.featured{border-color:var(--gold);box-shadow:0 8px 30px rgba(184,134,11,0.12);}
+.sched-card.featured::before{transform:scaleX(1);}
+.sched-img{height:180px;background:linear-gradient(135deg,var(--text) 0%,#2a1e0a 100%);display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden;}
+.sched-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0.6;transition:transform 0.5s;}
+.sched-card:hover .sched-img img{transform:scale(1.08);}
+.sched-img-emoji{position:relative;z-index:1;}
+.sched-day-badge{position:absolute;top:14px;right:14px;background:linear-gradient(135deg,var(--gold-dark),var(--gold2));color:white;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:5px 12px;border-radius:2px;z-index:2;}
+.sched-body{padding:26px;}
+.sched-time{font-size:1.9rem;font-family:var(--font-body);font-weight:300;color:var(--gold-dark);letter-spacing:-0.02em;display:block;margin-bottom:4px;}
+.sched-name{font-family:var(--font-body);font-size:1.2rem;color:var(--text);margin-bottom:10px;font-weight:600;}
+.sched-body p{font-size:0.82rem;color:var(--text-dim);margin-bottom:18px;line-height:1.65;}
+.sched-meta{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--rim);padding-top:14px;}
+.sched-meta-row{display:flex;align-items:center;gap:8px;font-size:0.75rem;color:var(--text-mute);}
+.sched-meta-icon{font-size:0.9rem;}
+
+/* ═══════════════════════════════════════════════════════════
+   WHAT TO EXPECT SECTION
+   EDIT: Change icon, title, description per .expect-item
+   ═══════════════════════════════════════════════════════════ */
+.expect-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+.expect-item{text-align:center;padding:32px 20px;border-radius:8px;border:1px solid var(--rim);background:white;
+  transition:transform 0.45s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.45s,border-color 0.3s;}
+.expect-item:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(26,18,8,0.1);border-color:var(--gold);}
+.expect-icon{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold2));
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 18px;
+  box-shadow:0 8px 24px rgba(184,134,11,0.3);}
+.expect-item h3{font-family:var(--font-body);font-size:1.1rem;color:var(--text);margin-bottom:10px;font-weight:600;}
+.expect-item p{font-size:0.8rem;color:var(--text-dim);line-height:1.65;}
+
+/* ═══════════════════════════════════════════════════════════
+   SPECIAL SERVICES (events/calendar)
+   EDIT: Each .special-row is one upcoming special event
+   ═══════════════════════════════════════════════════════════ */
+.special-list{display:flex;flex-direction:column;gap:16px;}
+.special-row{display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:24px;
+  background:white;border:1px solid var(--rim);border-radius:8px;padding:22px 28px;
+  transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.4s,border-color 0.3s;}
+.special-row:hover{transform:translateX(6px);box-shadow:0 12px 30px rgba(26,18,8,0.08);border-color:var(--gold);}
+.special-date-box{text-align:center;border-right:1px solid var(--rim);padding-right:24px;}
+.special-date-box .month{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);}
+.special-date-box .day{font-family:var(--font-body);font-size:2.4rem;font-weight:300;color:var(--text);line-height:1;}
+.special-date-box .year{font-size:0.7rem;color:var(--text-mute);}
+.special-info h3{font-family:var(--font-body);font-size:1.2rem;color:var(--text);margin-bottom:4px;font-weight:600;}
+.special-info p{font-size:0.8rem;color:var(--text-dim);line-height:1.5;}
+.special-tags{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.special-tag{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;background:rgba(184,134,11,0.08);
+  color:var(--gold-dark);border:1px solid rgba(184,134,11,0.25);padding:3px 10px;border-radius:2px;white-space:nowrap;}
+.special-time{font-size:0.72rem;color:var(--text-mute);}
+
+/* ═══════════════════════════════════════════════════════════
+   LOCATION / MAP BLOCK
+   EDIT: Update address, map embed link, contact info
+   ═══════════════════════════════════════════════════════════ */
+.location-block{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:8px;overflow:hidden;
+  border:1px solid var(--rim2);box-shadow:0 8px 40px rgba(26,18,8,0.09);}
+.location-map{min-height:380px;background:var(--parchment);position:relative;overflow:hidden;}
+.location-map iframe{width:100%;height:100%;border:none;min-height:380px;}
+.location-info{background:white;padding:52px 44px;display:flex;flex-direction:column;justify-content:center;}
+.location-info h2{font-family:var(--font-body);font-size:2rem;color:var(--text);margin-bottom:20px;font-weight:400;}
+.loc-detail{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;}
+.loc-icon{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold2));
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;margin-top:2px;}
+.loc-detail strong{display:block;font-size:0.85rem;color:var(--text);margin-bottom:2px;font-weight:600;}
+.loc-detail span{font-size:0.8rem;color:var(--text-dim);line-height:1.5;}
+
+/* ── LIVE STREAM BANNER ── */
+.live-banner{background:linear-gradient(135deg,var(--crimson) 0%,#5a0e0e 100%);border-radius:8px;padding:40px 48px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:60px;
+  box-shadow:0 12px 40px rgba(139,26,26,0.3);flex-wrap:wrap;}
+.live-banner h3{font-family:var(--font-body);font-size:1.8rem;color:white;font-weight:400;margin-bottom:6px;}
+.live-banner p{font-size:0.85rem;color:rgba(255,255,255,0.8);}
+.live-dot{width:10px;height:10px;border-radius:50%;background:#ff4444;display:inline-block;margin-right:8px;animation:liveBlink 1.5s infinite;}
+@keyframes liveBlink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* ── FAQ ACCORDION ── */
+/* EDIT: Add/remove/change .faq-item blocks */
+.faq-list{max-width:720px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--rim);overflow:hidden;}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:20px 4px;cursor:pointer;
+  font-size:0.92rem;font-weight:600;color:var(--text);transition:color 0.3s;user-select:none;}
+.faq-q:hover{color:var(--gold-dark);}
+.faq-q .arrow{font-size:0.75rem;color:var(--gold);transition:transform 0.3s;flex-shrink:0;margin-left:12px;}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;}
+.faq-item.open .faq-a{max-height:200px;padding-bottom:20px;}
+.faq-a p{font-size:0.84rem;color:var(--text-dim);line-height:1.75;padding:0 4px;}
+
+/* ── ANIMATIONS ── */
+.anim-up{opacity:0;transform:translateY(30px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.anim-up.visible{opacity:1;transform:translateY(0);}
+.anim-left{opacity:0;transform:translateX(-30px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.anim-left.visible{opacity:1;transform:translateX(0);}
+.delay-1{transition-delay:0.1s;}.delay-2{transition-delay:0.2s;}.delay-3{transition-delay:0.3s;}.delay-4{transition-delay:0.4s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .schedule-grid{grid-template-columns:1fr 1fr;}
+  .expect-grid{grid-template-columns:1fr 1fr;}
+  .location-block{grid-template-columns:1fr;}
+  .location-map{min-height:280px;}
+  .special-row{grid-template-columns:80px 1fr auto;}
+  h1{font-size:2.4rem;}
+}
+@media(max-width:640px){
+  .schedule-grid{grid-template-columns:1fr;}
+  .expect-grid{grid-template-columns:1fr 1fr;}
+  .special-row{grid-template-columns:1fr;gap:12px;}
+  .special-date-box{border-right:none;border-bottom:1px solid var(--rim);padding:0 0 12px;}
+  .special-tags{align-items:flex-start;}
+  h1{font-size:1.9rem;}
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- ============================================================
+     PAGE HERO
+     EDIT: Change background image and subtitle text
+     ============================================================ -->
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('mission (9).jpg');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div style="max-width:620px;">
+      <div class="breadcrumb"><a href="index.html">Home</a><i>›</i><span>Services</span></div>
+      <div class="section-eyebrow" style="color:rgba(245,216,122,0.85);">Gather. Worship. Encounter.</div>
+      <h1>Our <em class="gradient-text" style="font-style:normal;">Services</em></h1>
+      <p style="max-width:480px;margin-top:14px;color:rgba(255,255,255,0.75);font-family:var(--font-ui);font-size:0.95rem;line-height:1.7;">
+        Come as you are and encounter the living God. You are always welcome at Mission Church Africa.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     LIVE STREAM BANNER
+     EDIT: Change stream link and time description
+     ============================================================ -->
+<div style="background:white;padding:32px 0;">
+  <div class="container">
+    <div class="live-banner anim-up">
+      <div>
+        <h3><span class="live-dot"></span>Watch Us Live Online</h3>
+        <!-- EDIT: Update stream schedule text -->
+        <p>Join our live stream every Sunday at 9:00 AM &amp; 11:00 AM (EAT) on YouTube — wherever you are in the world.</p>
+      </div>
+      <!-- EDIT: Update YouTube channel link -->
+      <a href="https://www.youtube.com/channel/UCZxMhW-ojeZyQ6Mqn5ZagTw" target="_blank"
+         class="btn btn-gold" style="font-size:0.78rem;padding:14px 30px;flex-shrink:0;">
+        ▶ Watch Live Now
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     WEEKLY SERVICE SCHEDULE
+     EDIT: Update each .sched-card with correct day, time, name, location, desc
+     ============================================================ -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:16px;">
+      <div class="section-eyebrow" style="justify-content:center;">Weekly Schedule</div>
+      <h2 class="section-title anim-up" style="text-align:center;">Service <em class="gradient-text" style="font-style:normal;">Times</em></h2>
+    </div>
+    <div class="ornament"><span class="ornament-icon">✦</span></div>
+
+    <div class="schedule-grid">
+
+      <!-- ── SERVICE CARD 1 ── -->
+      <!-- EDIT: Day badge, time, name, description, location, dresscode -->
+      <div class="sched-card anim-up delay-1">
+        <div class="sched-img">
+          <span class="sched-img-emoji">🌅</span>
+          <div class="sched-day-badge">Sunday</div>
+        </div>
+        <div class="sched-body">
+          <span class="sched-time">9:00 AM</span>
+          <div class="sched-name">First Sunday Service</div>
+          <p>Our early morning service — intimate, spirit-led worship followed by a powerful message from God's Word.</p>
+          <div class="sched-meta">
+            <!-- EDIT: Update location and parking info -->
+            <div class="sched-meta-row"><span class="sched-meta-icon">📍</span> Main Sanctuary, Kampala</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">🕐</span> Approx. 90 minutes</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">👔</span> Smart Casual</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SERVICE CARD 2 (FEATURED / MAIN) ── -->
+      <div class="sched-card featured anim-up delay-2">
+        <div class="sched-img" style="background:linear-gradient(135deg,#2a1400,#6b3800);">
+          <span class="sched-img-emoji">☀️</span>
+          <div class="sched-day-badge">Sunday</div>
+        </div>
+        <div class="sched-body">
+          <span class="sched-time">11:00 AM</span>
+          <div class="sched-name">Main Sunday Service</div>
+          <p>Our flagship gathering — high-energy worship, passionate preaching, and the full Mission Church Africa experience.</p>
+          <div class="sched-meta">
+            <div class="sched-meta-row"><span class="sched-meta-icon">📍</span> Main Sanctuary, Kampala</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">🕐</span> Approx. 2 hours</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">👔</span> Smart Casual / Formal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SERVICE CARD 3 ── -->
+      <!-- EDIT: Midweek service details -->
+      <div class="sched-card anim-up delay-3">
+        <div class="sched-img" style="background:linear-gradient(135deg,#0d1a2a,#0a3055);">
+          <span class="sched-img-emoji">🌙</span>
+          <div class="sched-day-badge">Wednesday</div>
+        </div>
+        <div class="sched-body">
+          <span class="sched-time">6:30 PM</span>
+          <div class="sched-name">Midweek Power Service</div>
+          <p>A focused mid-week gathering for in-depth Bible study, prayer, and spiritual renewal to carry you through the week.</p>
+          <div class="sched-meta">
+            <div class="sched-meta-row"><span class="sched-meta-icon">📍</span> Main Sanctuary, Kampala</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">🕐</span> Approx. 90 minutes</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">👔</span> Casual</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SERVICE CARD 4 ── -->
+      <!-- EDIT: Friday/Youth service details -->
+      <div class="sched-card anim-up delay-1">
+        <div class="sched-img" style="background:linear-gradient(135deg,#1a0d2a,#3d1460);">
+          <span class="sched-img-emoji">🔥</span>
+          <div class="sched-day-badge">Friday</div>
+        </div>
+        <div class="sched-body">
+          <span class="sched-time">6:00 PM</span>
+          <div class="sched-name">Youth Night — Fire Generation</div>
+          <p>A dynamic, high-energy service designed for young people to worship, connect, and encounter God authentically.</p>
+          <div class="sched-meta">
+            <div class="sched-meta-row"><span class="sched-meta-icon">📍</span> Youth Hall, Kampala</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">🕐</span> Approx. 2 hours</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">👤</span> Ages 13–35</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SERVICE CARD 5 ── -->
+      <!-- EDIT: Prayer service details -->
+      <div class="sched-card anim-up delay-2">
+        <div class="sched-img" style="background:linear-gradient(135deg,#0a1a0a,#0d3d0d);">
+          <span class="sched-img-emoji">🙏</span>
+          <div class="sched-day-badge">Tuesday</div>
+        </div>
+        <div class="sched-body">
+          <span class="sched-time">6:00 PM</span>
+          <div class="sched-name">Corporate Prayer Night</div>
+          <p>Our weekly intercession gathering where we pray for families, the nation, healing, and breakthrough together as one body.</p>
+          <div class="sched-meta">
+            <div class="sched-meta-row"><span class="sched-meta-icon">📍</span> Prayer Hall, Kampala</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">🕐</span> 2 hours</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">👔</span> Come as you are</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SERVICE CARD 6 ── -->
+      <!-- EDIT: Saturday / special service -->
+      <div class="sched-card anim-up delay-3">
+        <div class="sched-img" style="background:linear-gradient(135deg,#1a100a,#4a2800);">
+          <span class="sched-img-emoji">🎶</span>
+          <div class="sched-day-badge">Saturday</div>
+        </div>
+        <div class="sched-body">
+          <span class="sched-time">10:00 AM</span>
+          <div class="sched-name">Worship Rehearsal &amp; Training</div>
+          <p>Open rehearsal for our worship and arts teams. Visitors are welcome to observe or join the team as led by the Spirit.</p>
+          <div class="sched-meta">
+            <div class="sched-meta-row"><span class="sched-meta-icon">📍</span> Main Sanctuary, Kampala</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">🕐</span> 3 hours</div>
+            <div class="sched-meta-row"><span class="sched-meta-icon">🎸</span> Musicians welcome</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end .schedule-grid -->
+  </div>
+</section>
+
+
+<!-- ============================================================
+     WHAT TO EXPECT
+     EDIT: Change icon, title, description per .expect-item
+     ============================================================ -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:16px;">
+      <div class="section-eyebrow" style="justify-content:center;">First Time?</div>
+      <h2 class="section-title anim-up" style="text-align:center;">What to <em class="gradient-text" style="font-style:normal;">Expect</em></h2>
+      <p style="text-align:center;color:var(--text-dim);max-width:520px;margin:12px auto 50px;font-size:0.9rem;line-height:1.75;">
+        We want your first visit to feel like coming home. Here's what a typical Sunday looks like.
+      </p>
+    </div>
+
+    <div class="expect-grid">
+      <!-- EDIT: Expect item 1 -->
+      <div class="expect-item anim-up delay-1">
+        <div class="expect-icon">👋</div>
+        <h3>A Warm Welcome</h3>
+        <p>Our hospitality team will greet you, help you find a seat, and make sure you feel comfortable from the moment you arrive.</p>
+      </div>
+      <!-- EDIT: Expect item 2 -->
+      <div class="expect-item anim-up delay-2">
+        <div class="expect-icon">🎶</div>
+        <h3>Powerful Worship</h3>
+        <p>We begin with live, passionate worship that prepares hearts for God's presence — from contemporary gospel to traditional hymns.</p>
+      </div>
+      <!-- EDIT: Expect item 3 -->
+      <div class="expect-item anim-up delay-3">
+        <div class="expect-icon">📖</div>
+        <h3>Life-Changing Message</h3>
+        <p>Our pastors preach directly from Scripture with practical, relevant teaching that will challenge and encourage you.</p>
+      </div>
+      <!-- EDIT: Expect item 4 -->
+      <div class="expect-item anim-up delay-4">
+        <div class="expect-icon">🤝</div>
+        <h3>Real Community</h3>
+        <p>After service, stay for refreshments, connect with our team, and discover how to get more involved in the life of the church.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     SPECIAL SERVICES / UPCOMING EVENTS
+     EDIT: Update date (month, day, year), title, description, tag, time per row
+     ============================================================ -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:16px;">
+      <div class="section-eyebrow" style="justify-content:center;">Mark Your Calendar</div>
+      <h2 class="section-title anim-up" style="text-align:center;">Special <em class="gradient-text" style="font-style:normal;">Services</em></h2>
+    </div>
+    <div class="ornament"><span class="ornament-icon">✦</span></div>
+
+    <div class="special-list">
+
+      <!-- EDIT: Special service 1 -->
+      <div class="special-row anim-up delay-1">
+        <div class="special-date-box">
+          <div class="month">Jun</div>
+          <div class="day">01</div>
+          <div class="year">2026</div>
+        </div>
+        <div class="special-info">
+          <h3>Annual Thanksgiving Service</h3>
+          <p>A whole church gathering to celebrate God's faithfulness over the past year with testimonies, worship, and special guests.</p>
+        </div>
+        <div class="special-tags">
+          <span class="special-tag">All Welcome</span>
+          <span class="special-time">10:00 AM – 2:00 PM</span>
+        </div>
+      </div>
+
+      <!-- EDIT: Special service 2 -->
+      <div class="special-row anim-up delay-2">
+        <div class="special-date-box">
+          <div class="month">Jun</div>
+          <div class="day">13</div>
+          <div class="year">2026</div>
+        </div>
+        <div class="special-info">
+          <h3>Healing &amp; Miracle Service</h3>
+          <p>A dedicated service of prayer, anointing, and expectant faith for healing in body, soul, and spirit.</p>
+        </div>
+        <div class="special-tags">
+          <span class="special-tag">Bring the Sick</span>
+          <span class="special-time">5:00 PM – 8:00 PM</span>
+        </div>
+      </div>
+
+      <!-- EDIT: Special service 3 -->
+      <div class="special-row anim-up delay-3">
+        <div class="special-date-box">
+          <div class="month">Jun</div>
+          <div class="day">27</div>
+          <div class="year">2026</div>
+        </div>
+        <div class="special-info">
+          <h3>Baptism Sunday</h3>
+          <p>Celebrate as new believers take their public step of faith through water baptism. A joyful, community-wide celebration.</p>
+        </div>
+        <div class="special-tags">
+          <span class="special-tag">Register to Baptise</span>
+          <span class="special-time">11:00 AM</span>
+        </div>
+      </div>
+
+      <!-- EDIT: Special service 4 -->
+      <div class="special-row anim-up delay-1">
+        <div class="special-date-box">
+          <div class="month">Jul</div>
+          <div class="day">11</div>
+          <div class="year">2026</div>
+        </div>
+        <div class="special-info">
+          <h3>3-Day Prayer &amp; Fasting Conference</h3>
+          <p>Three days of intensive corporate prayer, fasting, and the Word. Breakthrough awaits those who seek God with all their heart.</p>
+        </div>
+        <div class="special-tags">
+          <span class="special-tag">Register Online</span>
+          <span class="special-time">Jul 11–13, 2026</span>
+        </div>
+      </div>
+
+      <!-- EDIT: Special service 5 -->
+      <div class="special-row anim-up delay-2">
+        <div class="special-date-box">
+          <div class="month">Aug</div>
+          <div class="day">03</div>
+          <div class="year">2026</div>
+        </div>
+        <div class="special-info">
+          <h3>Youth Camp — Fire Generation 2026</h3>
+          <p>A three-day outdoor youth camp filled with worship, adventure, discipleship, and life-changing encounters with God.</p>
+        </div>
+        <div class="special-tags">
+          <span class="special-tag">Ages 13–35</span>
+          <span class="special-time">Aug 3–5, 2026</span>
+        </div>
+      </div>
+
+    </div><!-- end .special-list -->
+  </div>
+</section>
+
+
+<!-- ============================================================
+     LOCATION / FIND US
+     EDIT: Update address, map embed URL, phone, email
+     ============================================================ -->
+<section class="section" style="background:white;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:52px;">
+      <div class="section-eyebrow" style="justify-content:center;">Find Us</div>
+      <h2 class="section-title anim-up" style="text-align:center;">Where We <em class="gradient-text" style="font-style:normal;">Gather</em></h2>
+    </div>
+
+    <div class="location-block anim-up">
+      <div class="location-map">
+        <!-- EDIT: Replace this Google Maps embed with your actual church location
+             1. Go to maps.google.com
+             2. Search your church address
+             3. Click Share → Embed a map → Copy HTML
+             4. Paste the <iframe ...> tag here, removing the placeholder div -->
+        <div style="width:100%;height:100%;min-height:380px;background:var(--parchment);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+          <span style="font-size:3rem;">📍</span>
+          <p style="font-size:0.82rem;color:var(--text-mute);text-align:center;padding:0 20px;">
+            Replace this with your Google Maps embed.<br>
+            <a href="https://maps.google.com" target="_blank" style="color:var(--gold);">Open Google Maps</a>
+          </p>
+        </div>
+        <!-- EXAMPLE (replace with yours):
+        <iframe
+          src="https://www.google.com/maps/embed?pb=YOUR_EMBED_CODE"
+          allowfullscreen loading="lazy">
+        </iframe>
+        -->
+      </div>
+      <div class="location-info">
+        <h2>Come Find <em class="gradient-text" style="font-style:normal;">Us</em></h2>
+
+        <!-- EDIT: Street address -->
+        <div class="loc-detail">
+          <div class="loc-icon">📍</div>
+          <div>
+            <strong>Physical Address</strong>
+            <!-- EDIT: Your actual address -->
+            <span>Plot XX, [Your Street Name]<br>Kampala, Uganda</span>
+          </div>
+        </div>
+
+        <!-- EDIT: Service times summary -->
+        <div class="loc-detail">
+          <div class="loc-icon">🕐</div>
+          <div>
+            <strong>Sunday Services</strong>
+            <span>9:00 AM &amp; 11:00 AM<br>Midweek: Wednesday 6:30 PM</span>
+          </div>
+        </div>
+
+        <!-- EDIT: Phone number -->
+        <div class="loc-detail">
+          <div class="loc-icon">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <span><a href="tel:+256XXXXXXXXX" style="color:var(--text-dim);">+256 XXX XXX XXX</a></span>
+          </div>
+        </div>
+
+        <!-- EDIT: Email -->
+        <div class="loc-detail">
+          <div class="loc-icon">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <span><a href="mailto:info@missionchurchafrica.org" style="color:var(--text-dim);">info@missionchurchafrica.org</a></span>
+          </div>
+        </div>
+
+        <div style="margin-top:10px;display:flex;gap:12px;flex-wrap:wrap;">
+          <!-- EDIT: Link to Google Maps directions -->
+          <a href="https://maps.google.com" target="_blank" class="btn btn-gold" style="font-size:0.75rem;padding:12px 24px;">📍 Get Directions</a>
+          <a href="contact.html" class="btn btn-outline" style="font-size:0.75rem;padding:12px 24px;">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FAQ ACCORDION
+     EDIT: Add/change questions and answers in .faq-item blocks
+     ============================================================ -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:16px;">
+      <div class="section-eyebrow" style="justify-content:center;">Questions</div>
+      <h2 class="section-title anim-up" style="text-align:center;">Common <em class="gradient-text" style="font-style:normal;">Questions</em></h2>
+    </div>
+    <div class="ornament"><span class="ornament-icon">✦</span></div>
+
+    <div class="faq-list anim-up">
+
+      <!-- EDIT: FAQ 1 -->
+      <div class="faq-item">
+        <div class="faq-q">What should I wear to church? <span class="arrow">▼</span></div>
+        <div class="faq-a"><p>Come as you are! We welcome smart casual to formal attire. What matters most is that you feel comfortable enough to worship freely. Our Sunday services tend to be slightly more formal than weekday services.</p></div>
+      </div>
+
+      <!-- EDIT: FAQ 2 -->
+      <div class="faq-item">
+        <div class="faq-q">Is there parking available? <span class="arrow">▼</span></div>
+        <!-- EDIT: Update parking info -->
+        <div class="faq-a"><p>Yes, we have parking available on-site. Our team of parking attendants will guide you to an available space. If the lot is full, there is additional street parking nearby. Arrive a little early on Sunday mornings for the best spots.</p></div>
+      </div>
+
+      <!-- EDIT: FAQ 3 -->
+      <div class="faq-item">
+        <div class="faq-q">Is there childcare during services? <span class="arrow">▼</span></div>
+        <div class="faq-a"><p>Yes! We have a fully staffed children's ministry during all Sunday services for children aged 0–12. Children start with their parents in the main sanctuary for worship before being dismissed to their age groups. Our team is trained and background-checked.</p></div>
+      </div>
+
+      <!-- EDIT: FAQ 4 -->
+      <div class="faq-item">
+        <div class="faq-q">Can I watch the service online? <span class="arrow">▼</span></div>
+        <div class="faq-a"><p>Absolutely! We live stream both Sunday services on our YouTube channel. You can find us at youtube.com and search Mission Church Africa, or click the "Watch Live Now" button at the top of this page. Past sermons are also available on our Sermons page.</p></div>
+      </div>
+
+      <!-- EDIT: FAQ 5 -->
+      <div class="faq-item">
+        <div class="faq-q">How do I join the church or get baptised? <span class="arrow">▼</span></div>
+        <div class="faq-a"><p>We run a regular New Members class called "Welcome Home" — it's the best way to learn about our vision, values, and how to connect. Baptisms happen during scheduled Baptism Sundays. Speak to any member of our hospitality team after a service and they'll connect you with the right person.</p></div>
+      </div>
+
+      <!-- EDIT: FAQ 6 — Add more as needed -->
+      <div class="faq-item">
+        <div class="faq-q">How do I give / tithe? <span class="arrow">▼</span></div>
+        <div class="faq-a"><p>Offerings are received during all services. You can also give online or via mobile money. All giving goes directly toward the ministry of Mission Church Africa — our services, outreach, and community impact. See our Give page for more details.</p></div>
+      </div>
+
+    </div><!-- end .faq-list -->
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="nav-footer.js"></script>
+<script src="shared.js"></script>
+<script>
+/* ============================================================
+   SERVICES PAGE SCRIPTS
+   ============================================================ */
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.anim-up, .anim-left').forEach(el => observer.observe(el));
+
+// ── FAQ ACCORDION ──
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    // Open clicked (if it wasn't already open)
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>

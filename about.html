@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About — Mission Church Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<link rel="stylesheet" href="responsive-images.css"/>
+<style>
+
+/* ─── STORY SECTION LAYOUT ─── */
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ─── STORY IMAGE GRID ─── */
+.story-img-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.story-img-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 4px;
+  border: 1px solid var(--rim);
+  box-shadow: var(--shadow);
+  display: block;
+}
+.story-img-grid img:nth-child(2) { margin-top: 30px; }
+.story-img-grid img:nth-child(3) { margin-top: -30px; }
+
+/* Tablet: collapse layout, remove stagger */
+@media (max-width: 900px) {
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .story-img-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .story-img-grid img {
+    height: 160px;
+  }
+  .story-img-grid img:nth-child(2),
+  .story-img-grid img:nth-child(3) {
+    margin-top: 0;
+  }
+}
+
+/* Mobile: single column, taller images */
+@media (max-width: 500px) {
+  .story-img-grid {
+    grid-template-columns: 1fr;
+  }
+  .story-img-grid img {
+    height: 200px;
+  }
+}
+
+/* ─── BELIEFS ─── */
+.beliefs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.belief-card {
+  background:white; border:1px solid var(--rim); border-radius:6px;
+  padding:32px; transition:var(--transition);
+  box-shadow:0 4px 20px rgba(26,18,8,0.05);
+}
+.belief-card:hover { border-color:var(--rim2); transform:translateY(-6px); box-shadow:var(--glow); }
+.belief-num { font-family:var(--font-display); font-size:3.5rem; font-weight:700; color:rgba(184,134,11,0.12); line-height:1; margin-bottom:12px; }
+.belief-card h3 { font-size:1.1rem; margin-bottom:10px; color:var(--text); }
+.belief-card p { font-size:0.88rem; color:var(--text-dim); }
+
+/* ─── LEADERSHIP ─── */
+.leaders-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.leader-card {
+  background:white; border:1px solid var(--rim); border-radius:6px;
+  overflow:hidden; transition:var(--transition); text-align:center;
+  box-shadow:0 4px 20px rgba(26,18,8,0.06);
+}
+.leader-card:hover { border-color:var(--rim2); transform:translateY(-8px); box-shadow:var(--glow); }
+.leader-img { height:260px; overflow:hidden; }
+.leader-img img { width:100%; height:100%; object-fit:cover; object-position:center top; transition:transform 0.5s ease; }
+.leader-card:hover .leader-img img { transform:scale(1.05); }
+.leader-body { padding:24px; }
+.leader-role { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+.leader-name { font-size:1.1rem; color:var(--text); margin-bottom:8px; font-family:var(--font-display); font-weight:600; }
+.leader-bio { font-size:0.82rem; color:var(--text-dim); }
+.leader-socials { display:flex; justify-content:center; gap:8px; margin-top:14px; }
+.leader-social {
+  width:30px; height:30px; border-radius:50%;
+  background:var(--ivory); border:1px solid var(--rim);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.75rem; color:var(--text-mute); transition:var(--transition);
+  cursor:pointer;
+}
+.leader-social:hover { border-color:var(--gold); color:var(--gold-dark); }
+
+/* ─── TIMELINE ─── */
+.timeline { position:relative; max-width:800px; margin:0 auto; }
+.timeline::before {
+  content:''; position:absolute;
+  left:50%; top:0; bottom:0; width:1px;
+  background:linear-gradient(to bottom, transparent, var(--gold), transparent);
+  transform:translateX(-50%);
+}
+.tline-item {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:60px; margin-bottom:60px; position:relative;
+}
+.tline-item:nth-child(even) .tline-content { order:-1; text-align:right; }
+.tline-item:nth-child(even) .tline-year { justify-self:end; }
+.tline-dot {
+  position:absolute; left:50%; top:20px;
+  width:14px; height:14px; border-radius:50%;
+  background:var(--gold2); border:3px solid white;
+  transform:translateX(-50%);
+  box-shadow:0 0 15px rgba(184,134,11,0.4);
+}
+.tline-year {
+  font-family:var(--font-display); font-size:2.5rem; font-weight:700;
+  color:rgba(184,134,11,0.2); line-height:1;
+}
+.tline-content { padding-top:8px; }
+.tline-content h3 { font-size:1.05rem; color:var(--text); margin-bottom:8px; }
+.tline-content p { font-size:0.85rem; color:var(--text-dim); }
+
+/* ─── MISSION / VISION / VALUES ─── */
+.mvv-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--rim); border:1px solid var(--rim); margin-top:60px; }
+.mvv-box { padding:48px 36px; transition:var(--transition); position:relative; overflow:hidden; }
+.mvv-box-bg { position:absolute; inset:0; z-index:0; }
+.mvv-box-bg img { width:100%; height:100%; object-fit:cover; object-position:center; opacity:0.18; transition:opacity 0.4s; }
+.mvv-box-content { position:relative; z-index:1; }
+.mvv-box:hover .mvv-box-bg img { opacity:0.28; }
+.mvv-icon {
+  width:60px; height:60px; border-radius:50%; overflow:hidden;
+  border:2px solid var(--gold); margin-bottom:20px;
+}
+.mvv-icon img { width:100%; height:100%; object-fit:cover; object-position:center top; }
+
+/* ─── PASTOR PROFILE ─── */
+.pastor-profile {
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;
+}
+.pastor-img-wrap { position:relative; }
+.pastor-img-wrap > img {
+  width:100%; height:480px; object-fit:cover; object-position:center top;
+  border-radius:6px; border:1px solid var(--rim); box-shadow:var(--shadow);
+}
+.pastor-img-accent {
+  position:absolute; bottom:-20px; right:-20px; width:120px; height:120px;
+  border-radius:4px; overflow:hidden;
+  border:3px solid white; box-shadow:var(--shadow);
+}
+.pastor-img-accent img { width:100%; height:100%; object-fit:cover; object-position:center top; }
+.pastor-quote {
+  border-left:3px solid var(--gold); padding:16px 20px;
+  background:rgba(184,134,11,0.05); border-radius:0 4px 4px 0;
+  margin:20px 0; font-style:italic; font-size:0.9rem; color:var(--text-dim);
+}
+
+/* ─── VOLUNTEERS ─── */
+.volunteers-section {
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+}
+.volunteers-img-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:14px;
+}
+.volunteers-img-grid img {
+  width:100%; height:200px; object-fit:cover; object-position:center top;
+  border-radius:4px; border:1px solid var(--rim); box-shadow:var(--shadow);
+}
+.volunteers-img-grid img:nth-child(2) { margin-top:28px; }
+.volunteers-img-grid img:nth-child(3) { margin-top:-28px; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px) {
+  .beliefs-grid { grid-template-columns:1fr 1fr; }
+  .leaders-grid { grid-template-columns:1fr 1fr; }
+  .timeline::before { left:20px; }
+  .tline-item { grid-template-columns:1fr; gap:12px; padding-left:50px; }
+  .tline-item:nth-child(even) .tline-content { order:0; text-align:left; }
+  .tline-item:nth-child(even) .tline-year { justify-self:start; }
+  .tline-dot { left:20px; }
+  .mvv-grid { grid-template-columns:1fr; }
+  .pastor-profile { grid-template-columns:1fr; gap:40px; }
+  .pastor-img-wrap > img { height:340px; }
+  .pastor-img-accent { width:90px; height:90px; bottom:-12px; right:-12px; }
+  .volunteers-section { grid-template-columns:1fr; gap:40px; }
+  .volunteers-img-grid img:nth-child(2),
+  .volunteers-img-grid img:nth-child(3) { margin-top:0; }
+}
+
+@media(max-width:600px) {
+  .beliefs-grid { grid-template-columns:1fr; }
+  .leaders-grid { grid-template-columns:1fr; }
+  .pastor-img-wrap > img { height:260px; }
+  .pastor-img-accent { width:70px; height:70px; bottom:-8px; right:-8px; }
+  .volunteers-img-grid { grid-template-columns:1fr; }
+  .volunteers-img-grid img { height:200px; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('mission (1).jpg');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><i>›</i><span>About</span></div>
+      <div class="section-eyebrow" style="justify-content:flex-start;color:rgba(245,216,122,0.85);">Who We Are</div>
+      <h1>Our <em class="gradient-text" style="font-style:normal;">Story</em></h1>
+      <p style="max-width:500px;margin-top:12px;color:rgba(255,255,255,0.75);">From 12 believers to a movement of thousands — this is the story of God's faithfulness.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STORY — ABOUT MISSION CHURCH KAMPALA -->
+<section id="story" style="background:var(--cream);">
+  <div class="container">
+    <div class="story-layout">
+
+      <div class="anim-left">
+        <div class="section-eyebrow" style="justify-content:flex-start;">Founded 2004</div>
+        <h2 style="margin-bottom:20px;color:var(--text);">About<br><em class="gradient-text" style="font-style:normal;">Mission Church Kampala</em></h2>
+        <p style="margin-bottom:16px;">Mission Church began as a very small gathering of believers with a passion for prayer, worship, and the Word of God, we are now growing into a vibrant church family committed to sharing the love and power of Jesus Christ with the world.</p>
+        <p style="margin-bottom:16px;">The Church was founded with a simple vision: of raising thousands of able ministers in all aspects of life, to impact their generation. In the early days, we met in homes and small community spaces, united by faith and a hunger for God's presence. Through every season, God remained faithful, adding to the church and transforming lives through salvation, healing, discipleship, and restoration.</p>
+        <p style="margin-bottom:16px;">Over the years, our ministry has become more than a place of worship - it has become a spiritual home for people from different backgrounds, ages, and walks of life. We are passionate about heartfelt worship, biblical teaching, prayer, evangelism &amp; excellence building strong families grounded in God's truth.</p>
+        <p style="margin-bottom:36px;">Our mission is Sharing Christ and demonstrating His true likeness. We believe the church is called not only to gather within four walls but also to reach communities with compassion, hope, and the truth of Jesus Christ.</p>
+        <p style="margin-bottom:36px;">Today, we continue to grow in faith and purpose, trusting God for greater impact both locally and globally. As we look to the future, our prayer remains the same: that every person who encounters this ministry will experience the love of God, discover their purpose, and become a light in the world.</p>
+        <p style="margin-bottom:36px;">"Unless the Lord builds the house, the builders labor in vain." - Psalm 127:1</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="#leadership" class="btn btn-gold">Meet Our Leaders</a>
+          <a href="contact.html" class="btn btn-outline">Visit Us</a>
+        </div>
+      </div>
+
+      <!-- Image grid — uses .story-img-grid class, NO inline height/margin styles -->
+      <div class="anim-right story-img-grid">
+        <img src="mission (3).jpg" alt="Church gathering"/>
+        <img src="mission (10).jpg" alt="Worship service"/>
+        <img src="mission (20).jpg" alt="Community"/>
+        <img src="mission (30).jpg" alt="Youth"/>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHERE IT ALL BEGAN -->
+<section id="story2" style="background:var(--cream);">
+  <div class="container">
+    <div class="story-layout">
+
+      <div class="anim-left">
+        <div class="section-eyebrow" style="justify-content:flex-start;">Founded 2004</div>
+        <h2 style="margin-bottom:20px;color:var(--text);">Where It All<br><em class="gradient-text" style="font-style:normal;">Began</em></h2>
+        <p style="margin-bottom:16px;">Our journey began with a deep burden for revival and the desire to see lives transformed through the power of Jesus Christ.</p>
+        <p style="margin-bottom:16px;">In the beginning, meetings were held in simple places like small homes and sometimes under trees, where hearts were hungry for God and committed to seeking His presence. Though resources were limited we were very clear with the mission and the vision of our church.</p>
+        <p style="margin-bottom:16px;">Through consistent prayer, sacrifice, and God's faithfulness, the ministry continued to grow. Souls were saved, families restored, and many people experienced hope, healing, and spiritual renewal. Each testimony became a reminder that God was establishing something greater than anyone could have imagined.</p>
+        <p style="margin-bottom:36px;">From those humble beginnings to where we are today, our foundation has remained the same - a commitment to the Gospel, the leading of the Holy Spirit, and a passion to serve our community with love and truth.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="#leadership" class="btn btn-gold">Meet Our Leaders</a>
+          <a href="contact.html" class="btn btn-outline">Visit Us</a>
+        </div>
+      </div>
+
+      <!-- Image grid — uses .story-img-grid class, NO inline height/margin styles -->
+      <div class="anim-right story-img-grid">
+        <img src="mission (40).jpg" alt="Early church days"/>
+        <img src="mission (50).jpg" alt="Worship"/>
+        <img src="mission (60).jpg" alt="Community outreach"/>
+        <img src="mission (70).jpg" alt="Ministry"/>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MISSION / VISION / VALUES -->
+<section style="background:var(--ivory);">
+  <div class="container">
+    <div class="section-eyebrow anim-up">Foundation</div>
+    <h2 class="section-title anim-up delay-1" style="color:var(--text);">Mission, Vision<br>&amp; <em class="gradient-text" style="font-style:normal;">Values</em></h2>
+    <div class="mvv-grid">
+
+      <div class="mvv-box anim-up delay-1">
+        <div class="mvv-box-bg"><img src="mission (80).jpg" alt="Mission background"/></div>
+        <div class="mvv-box-content">
+          <div class="mvv-icon"><img src="mission (6).jpg" alt="Mission"/></div>
+          <h3 style="font-size:1.3rem;color:var(--gold-dark);margin-bottom:16px;">Our Mission</h3>
+          <p>To make disciples of all nations through Spirit-empowered preaching, transformational community, and passionate service.</p>
+        </div>
+      </div>
+
+      <div class="mvv-box anim-up delay-2">
+        <div class="mvv-box-bg"><img src="mission (90).jpg" alt="Vision background"/></div>
+        <div class="mvv-box-content">
+          <div class="mvv-icon"><img src="mission (7).jpg" alt="Vision"/></div>
+          <h3 style="font-size:1.3rem;color:var(--gold-dark);margin-bottom:16px;">Our Vision</h3>
+          <p>A church that transforms Africa — where broken lives are healed, lost souls found, and leaders raised to shape every sphere of society.</p>
+        </div>
+      </div>
+
+      <div class="mvv-box anim-up delay-3">
+        <div class="mvv-box-bg"><img src="mission (100).jpg" alt="Values background"/></div>
+        <div class="mvv-box-content">
+          <div class="mvv-icon"><img src="mission (8).jpg" alt="Values"/></div>
+          <h3 style="font-size:1.3rem;color:var(--gold-dark);margin-bottom:16px;">Our Values</h3>
+          <p>Prayer · Integrity · Excellence · Community · Generosity · Missions. These aren't just words — they are the heartbeat of everything we do.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BELIEFS -->
+<section id="beliefs" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-eyebrow anim-up">Doctrine</div>
+    <h2 class="section-title anim-up delay-1" style="color:var(--text);">What We <em class="gradient-text" style="font-style:normal;">Believe</em></h2>
+    <p class="section-sub anim-up delay-2">Rooted in Scripture, guided by the Holy Spirit</p>
+    <div class="beliefs-grid">
+      <div class="belief-card anim-up delay-1">
+        <div class="belief-num">01</div>
+        <h3>The Bible</h3>
+        <p>We believe the Holy Bible is the inspired, inerrant Word of God — our supreme authority for faith and conduct.</p>
+      </div>
+      <div class="belief-card anim-up delay-2">
+        <div class="belief-num">02</div>
+        <h3>The Trinity</h3>
+        <p>We believe in one God, eternally existing in three persons — Father, Son, and Holy Spirit — co-equal and co-eternal.</p>
+      </div>
+      <div class="belief-card anim-up delay-3">
+        <div class="belief-num">03</div>
+        <h3>Salvation</h3>
+        <p>We believe salvation is by grace through faith in Jesus Christ alone — not by works, but by His finished work on the cross.</p>
+      </div>
+      <div class="belief-card anim-up delay-1">
+        <div class="belief-num">04</div>
+        <h3>The Holy Spirit</h3>
+        <p>We believe in the present ministry of the Holy Spirit, including the gifts of the Spirit for ministry today.</p>
+      </div>
+      <div class="belief-card anim-up delay-2">
+        <div class="belief-num">05</div>
+        <h3>The Church</h3>
+        <p>We believe the local church is the body and bride of Christ, called to worship, fellowship, discipleship, and mission.</p>
+      </div>
+      <div class="belief-card anim-up delay-3">
+        <div class="belief-num">06</div>
+        <h3>The Return of Christ</h3>
+        <p>We believe in the literal, physical return of Jesus Christ — and we live in that blessed hope every day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership" style="background:var(--ivory);">
+  <div class="container">
+    <div class="section-eyebrow anim-up">The Team</div>
+    <h2 class="section-title anim-up delay-1" style="color:var(--text);">Our <em class="gradient-text" style="font-style:normal;">Leadership</em></h2>
+    <p class="section-sub anim-up delay-2">Servant leaders passionate about God and people</p>
+    <div class="leaders-grid">
+      <div class="leader-card anim-up delay-1">
+        <div class="leader-img"><img src="mission (14).jpg" alt="Bishop David Ssekamatte"/></div>
+        <div class="leader-body">
+          <div class="leader-role">Senior Pastor &amp; Founder</div>
+          <div class="leader-name">Bishop David Ssekamatte</div>
+          <p class="leader-bio">20+ years in ministry, theologian and visionary leader.</p>
+          <div class="leader-socials">
+            <div class="leader-social">f</div>
+            <div class="leader-social">𝕏</div>
+            <div class="leader-social">in</div>
+          </div>
+        </div>
+      </div>
+      <div class="leader-card anim-up delay-2">
+        <div class="leader-img"><img src="mission (13).jpg" alt="Pastor Mary Ssekamatte"/></div>
+        <div class="leader-body">
+          <div class="leader-role">Co-Pastor &amp; First Lady</div>
+          <div class="leader-name">Pastor Mary Ssekamatte</div>
+          <p class="leader-bio">Women's ministry champion and pastoral care director.</p>
+          <div class="leader-socials">
+            <div class="leader-social">f</div>
+            <div class="leader-social">𝕏</div>
+            <div class="leader-social">in</div>
+          </div>
+        </div>
+      </div>
+      <div class="leader-card anim-up delay-3">
+        <div class="leader-img"><img src="mission (12).jpg" alt="Pastor Kenneth Opio"/></div>
+        <div class="leader-body">
+          <div class="leader-role">Associate Pastor</div>
+          <div class="leader-name">Pastor Kenneth Opio</div>
+          <p class="leader-bio">Youth ministry champion and worship developer.</p>
+          <div class="leader-socials">
+            <div class="leader-social">f</div>
+            <div class="leader-social">𝕏</div>
+          </div>
+        </div>
+      </div>
+      <div class="leader-card anim-up delay-4">
+        <div class="leader-img"><img src="mission (11).jpg" alt="Pastor James Kato"/></div>
+        <div class="leader-body">
+          <div class="leader-role">Outreach Pastor</div>
+          <div class="leader-name">Pastor James Kato</div>
+          <p class="leader-bio">Missions director overseeing East Africa evangelism.</p>
+          <div class="leader-socials">
+            <div class="leader-social">f</div>
+            <div class="leader-social">in</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD PASTOR PROFILE -->
+<section id="lead-pastor" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-eyebrow anim-up">Meet the Lead Pastor</div>
+    <h2 class="section-title anim-up delay-1" style="color:var(--text);">Pastor <em class="gradient-text" style="font-style:normal;">Joseph Mukwano</em></h2>
+    <div class="pastor-profile anim-up delay-2" style="margin-top:60px;">
+      <div class="pastor-img-wrap">
+        <img src="mission (15).jpg" alt="Pastor Joseph Mukwano"/>
+        <div class="pastor-img-accent">
+          <img src="mission (16).jpg" alt="Ministry moment"/>
+        </div>
+      </div>
+      <div>
+        <p style="margin-bottom:16px;">Pastor Joseph Mukwano is a passionate servant of God dedicated to preaching the Gospel of Jesus Christ and leading people into a deeper relationship with God. With a heart for worship, prayer, discipleship, and community transformation, he has committed his life to serving the body of Christ and advancing the Kingdom of God.</p>
+        <p style="margin-bottom:16px;">Called into ministry at a very young age through faith and obedience, he carries a strong vision to see lives restored, families strengthened, and believers empowered through the teaching of God's Word and the guidance of the Holy Spirit.</p>
+        <p style="margin-bottom:16px;">Before being called into the pastoral office, Joseph Mukwano was a journalist by profession, born in the late 80s to pastors James and Tappy Kiyingi of Deliverance Church Kamuli. He is the second last born in a family of 6. He is a song writer, motivational speaker, preacher, and counsellor.</p>
+        <p style="margin-bottom:16px;">His ministry is centered on biblical truth, and raising disciples who will impact their generation for Christ. Through years of ministry, he has faithfully served in preaching, mentoring, counseling, evangelism, worship and leadership development.</p>
+        <p style="margin-bottom:16px;">His desire is not only to lead a church but also to build a spiritual family where people from all walks of life can encounter God's love, grace, and transforming power. Together with the church leadership and congregation, Pastor Joseph continues to pursue the mission of spreading hope, faith, and the message of salvation both locally and beyond.</p>
+        <div class="pastor-quote">
+          "Be shepherds of God's flock that is under your care, watching over them willingly and eagerly." — 1 Peter 5:2
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEERS -->
+<section id="volunteers" style="background:var(--ivory);">
+  <div class="container">
+    <div class="section-eyebrow anim-up">Serving Together</div>
+    <h2 class="section-title anim-up delay-1" style="color:var(--text);">Our <em class="gradient-text" style="font-style:normal;">Volunteers</em></h2>
+    <div class="volunteers-section anim-up delay-2" style="margin-top:60px;">
+      <div>
+        <p style="margin-bottom:16px;">Volunteers are the heartbeat of our ministry. Through their dedication and service, the church continues to impact lives and reach communities with the love of Christ.</p>
+        <p style="margin-bottom:16px;">As a church, we are committed to leading with humility, integrity, love, and a desire to glorify God in all that we do. Every volunteer plays a vital role in building a community where people encounter God's presence and grace.</p>
+        <p style="margin-bottom:36px;">Whether serving in worship, children's ministry, outreach, or hospitality — every act of service matters. We invite you to find your place and serve alongside us.</p>
+        <a href="contact.html" class="btn btn-gold">Get Involved</a>
+      </div>
+      <div class="volunteers-img-grid">
+        <img src="mission (105).jpg" alt="Volunteers"/>
+        <img src="mission (110).jpg" alt="Serving"/>
+        <img src="mission (115).jpg" alt="Community"/>
+        <img src="mission (120).jpg" alt="Ministry"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY TIMELINE -->
+<section id="history" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-eyebrow anim-up">Our Journey</div>
+    <h2 class="section-title anim-up delay-1" style="color:var(--text);">20 Years of <em class="gradient-text" style="font-style:normal;">Faithfulness</em></h2>
+    <p class="section-sub anim-up delay-2">Key milestones in our story</p>
+    <div class="timeline anim-up">
+      <div class="tline-item">
+        <div class="tline-year">2004</div>
+        <div class="tline-dot"></div>
+        <div class="tline-content"><h3>The Beginning</h3><p>12 believers gather in a rented hall. Mission Church Africa is born.</p></div>
+      </div>
+      <div class="tline-item">
+        <div class="tline-year">2007</div>
+        <div class="tline-dot"></div>
+        <div class="tline-content"><h3>First Building</h3><p>Purchased our first permanent building. Congregation grows to 400.</p></div>
+      </div>
+      <div class="tline-item">
+        <div class="tline-year">2011</div>
+        <div class="tline-dot"></div>
+        <div class="tline-content"><h3>Youth Movement</h3><p>Youth ministry launched. Over 300 young people saved in one year.</p></div>
+      </div>
+      <div class="tline-item">
+        <div class="tline-year">2015</div>
+        <div class="tline-dot"></div>
+        <div class="tline-content"><h3>Multi-Campus</h3><p>Wakiso Campus opens. Total membership crosses 2,000.</p></div>
+      </div>
+      <div class="tline-item">
+        <div class="tline-year">2019</div>
+        <div class="tline-dot"></div>
+        <div class="tline-content"><h3>Entebbe Campus</h3><p>Third campus established. Online streaming launched to global audience.</p></div>
+      </div>
+      <div class="tline-item">
+        <div class="tline-year">2024</div>
+        <div class="tline-dot"></div>
+        <div class="tline-content"><h3>20 Years Strong</h3><p>5,000+ members. 12 ministries. 3 campuses. One God. One mission.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="nav-footer.js"></script>
+<script src="shared.js"></script>
+</body>
+</html>

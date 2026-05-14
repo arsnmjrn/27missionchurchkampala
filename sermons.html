@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sermons — Mission Church Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ============================================================
+   SERMONS PAGE — MISSION CHURCH AFRICA
+   Edit sections marked with /* EDIT: ... */ comments
+   ============================================================ */
+
+:root {
+  --gold: #b8860b;
+  --gold2: #d4a017;
+  --gold-dark: #8b6508;
+  --cream: #faf8f3;
+  --parchment: #f5f0e8;
+  --text: #1a1208;
+  --text-dim: #4a3f2f;
+  --text-mute: #8a7a6a;
+  --rim: #e8e0d0;
+  --rim2: #c8b898;
+  --crimson: #8b1a1a;
+  --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  --glow: 0 20px 60px rgba(184,134,11,0.18);
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Outfit', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-ui); background: var(--cream); color: var(--text); }
+a { text-decoration: none; color: inherit; }
+img, video { display: block; }
+
+/* ── PAGE HERO ── */
+.page-hero {
+  position: relative; height: 420px; display: flex; align-items: flex-end;
+  padding-bottom: 60px; overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  transform: scale(1.05); transition: transform 8s ease;
+}
+.page-hero:hover .page-hero-bg { transform: scale(1); }
+.page-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,6,2,0.85) 0%, rgba(10,6,2,0.4) 60%, transparent 100%);
+}
+.container { max-width: 1240px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+.page-hero-content { max-width: 640px; }
+.breadcrumb { font-size: 0.72rem; color: rgba(255,255,255,0.6); letter-spacing: 0.1em; margin-bottom: 12px; }
+.breadcrumb a { color: rgba(255,255,255,0.6); } .breadcrumb i { margin: 0 6px; }
+.section-eyebrow {
+  font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold2); display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+}
+.section-eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+h1 { font-family: var(--font-body); font-size: 3rem; color: white; line-height: 1.1; font-weight: 300; }
+.gradient-text { background: linear-gradient(135deg, var(--gold2), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.section-title { font-family: var(--font-body); font-size: 2.2rem; font-weight: 300; line-height: 1.15; }
+
+/* ── FILTER BAR ── */
+/* EDIT: Add/remove filter categories here */
+.filter-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 48px; justify-content: center;
+}
+.filter-btn {
+  padding: 10px 22px;
+  background: white; border: 1px solid var(--rim);
+  border-radius: 2px; color: var(--text-dim);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; cursor: pointer; transition: var(--transition);
+  font-family: var(--font-ui);
+}
+.filter-btn.active, .filter-btn:hover {
+  background: rgba(184,134,11,0.08); border-color: var(--gold); color: var(--gold-dark);
+}
+
+/* ── FEATURED SERMON ── */
+/* EDIT: Change featured sermon details in the HTML below */
+.featured-sermon {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  gap: 0; background: white; border: 1px solid var(--rim2); border-radius: 6px;
+  overflow: hidden; margin-bottom: 50px;
+  box-shadow: 0 8px 40px rgba(26,18,8,0.1);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), box-shadow 0.4s;
+}
+.featured-sermon:hover { transform: translateY(-4px); box-shadow: var(--glow); }
+.fs-video { position: relative; height: 380px; overflow: hidden; background: #0a0602; }
+.fs-video iframe { width: 100%; height: 100%; border: none; }
+.fs-content { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+.fs-label {
+  font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.live-badge {
+  background: var(--crimson); color: white; padding: 2px 8px; border-radius: 2px;
+  font-size: 0.6rem; letter-spacing: 0.1em; animation: liveBlink 2s infinite;
+}
+@keyframes liveBlink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.fs-content h2 { font-family: var(--font-body); font-size: 1.8rem; margin-bottom: 12px; color: var(--text); font-weight: 400; }
+.fs-content > p { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 24px; line-height: 1.7; }
+.s-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 700; color: white; flex-shrink: 0;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-ui); font-weight: 600; letter-spacing: 0.1em;
+  cursor: pointer; transition: var(--transition); border-radius: 2px; border: none;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold2));
+  color: white; padding: 12px 24px; font-size: 0.72rem;
+  box-shadow: 0 4px 20px rgba(184,134,11,0.3);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(184,134,11,0.4); }
+.btn-outline {
+  background: transparent; border: 1px solid var(--rim2); color: var(--text-dim);
+  padding: 12px 24px; font-size: 0.72rem;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold-dark); background: rgba(184,134,11,0.05); }
+
+/* ── SERMONS GRID ── */
+/* EDIT: Add more .sermon-card blocks below to add sermons */
+.sermons-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+
+.sermon-card {
+  background: white; border: 1px solid var(--rim); border-radius: 6px;
+  overflow: hidden; cursor: pointer;
+  transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.45s, border-color 0.3s;
+  box-shadow: 0 4px 20px rgba(26,18,8,0.06);
+  position: relative;
+}
+.sermon-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: 6px; pointer-events: none;
+  box-shadow: inset 0 0 0 0 rgba(184,134,11,0.15);
+  transition: box-shadow 0.4s;
+}
+.sermon-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 30px 60px rgba(26,18,8,0.15), 0 0 0 1px var(--gold); border-color: var(--gold); }
+.sermon-card:hover::after { box-shadow: inset 0 0 0 2px rgba(184,134,11,0.1); }
+
+.sermon-thumb {
+  height: 200px; overflow: hidden; background: #0a0602; position: relative;
+}
+.sermon-thumb iframe { width: 100%; height: 100%; border: none; pointer-events: none; }
+.sermon-thumb .thumb-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.sermon-card:hover .thumb-img { transform: scale(1.08); }
+
+/* YouTube thumbnail overlay — the visible face of card */
+.yt-thumb-wrap { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.yt-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.sermon-card:hover .yt-thumb-wrap img { transform: scale(1.08); }
+.play-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,6,2,0.7) 0%, rgba(10,6,2,0.2) 60%, transparent 100%);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.35s;
+}
+.sermon-card:hover .play-overlay { opacity: 1; }
+.play-circle {
+  width: 62px; height: 62px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: white; box-shadow: 0 0 40px rgba(184,134,11,0.6);
+  transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.sermon-card:hover .play-circle { transform: scale(1); }
+
+.sermon-body { padding: 24px; }
+.sermon-series { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.sermon-body h3 { font-family: var(--font-body); font-size: 1.1rem; color: var(--text); margin-bottom: 8px; font-weight: 600; line-height: 1.3; }
+.sermon-body p { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 16px; line-height: 1.6; }
+.sermon-footer { display: flex; align-items: center; justify-content: space-between; }
+.speaker-row { display: flex; align-items: center; gap: 8px; }
+.s-name { font-size: 0.75rem; color: var(--text-dim); }
+.s-dur { font-size: 0.7rem; color: var(--text-mute); font-family: monospace; }
+
+/* ── VIDEO MODAL ── */
+.video-modal {
+  position: fixed; inset: 0; z-index: 9998;
+  background: rgba(10,6,2,0.92); backdrop-filter: blur(20px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.video-modal.open { display: flex; }
+.video-modal-inner { width: 100%; max-width: 960px; position: relative; }
+.video-modal-close {
+  position: absolute; top: -50px; right: 0; width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: white; font-size: 1rem; transition: var(--transition);
+  font-family: var(--font-ui);
+}
+.video-modal-close:hover { background: rgba(255,255,255,0.2); transform: rotate(90deg); }
+.video-modal-inner iframe {
+  width: 100%; aspect-ratio: 16/9; border-radius: 6px;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.7); border: none;
+}
+
+/* ── LOAD MORE ── */
+.load-more-wrap { text-align: center; margin-top: 50px; }
+
+/* ── ANIMATIONS ── */
+.anim-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.anim-up.visible { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; } .delay-3 { transition-delay: 0.3s; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sermons-grid { grid-template-columns: 1fr 1fr; }
+  .featured-sermon { grid-template-columns: 1fr; }
+  .fs-video { height: 260px; }
+  h1 { font-size: 2.2rem; }
+}
+@media(max-width:600px){ .sermons-grid { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+
+/* ── SECTION WRAPPER ── */
+.section-sermons { background: var(--cream); padding: 80px 0; }
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- ============================================================
+     PAGE HERO
+     EDIT: Change background image, title, subtitle below
+     ============================================================ -->
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('sermon3.avif');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Home</a><i>›</i><span>Sermons</span></div>
+      <div class="section-eyebrow" style="color:rgba(245,216,122,0.85);">The Word</div>
+      <h1>Sermons &amp; <em class="gradient-text" style="font-style:normal;">Messages</em></h1>
+      <p style="max-width:480px;margin-top:12px;color:rgba(255,255,255,0.75);font-family:var(--font-ui);font-size:0.95rem;">
+        Access our full library of transformative teachings from Mission Church Africa
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MAIN SERMONS SECTION
+     ============================================================ -->
+<section class="section-sermons">
+  <div class="container">
+
+    <!-- --------------------------------------------------------
+         FEATURED / LATEST SERMON
+         EDIT: Change YouTube video ID, title, speaker, date, desc
+         YouTube ID = the part after ?v= in the video URL
+         -------------------------------------------------------- -->
+    <div class="section-eyebrow anim-up">Latest Message</div>
+    <h2 class="section-title anim-up delay-1" style="color:var(--text);margin-bottom:36px;">
+      This <em class="gradient-text" style="font-style:normal;">Week's</em> Message
+    </h2>
+
+    <div class="featured-sermon anim-up delay-2">
+      <div class="fs-video">
+        <!-- EDIT: Replace VIDEO_ID_1 with the actual YouTube video ID -->
+        <iframe
+          src="https://www.youtube.com/embed/VbOywcy0mEw?rel=0&modestbranding=1&autoplay=0"
+          title="Latest Sermon"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="fs-content">
+        <!-- EDIT: Series name and NEW/LIVE badge -->
+        <div class="fs-label">
+          <span>Walking in Faith Series</span>
+          <span class="live-badge">NEW</span>
+        </div>
+        <!-- EDIT: Sermon title -->
+        <h2>When God Seems Silent</h2>
+        <!-- EDIT: Sermon description -->
+        <p>Trusting God's perfect timing in seasons of uncertainty and waiting. This message will anchor you in hope when you can't feel or see God's hand at work.</p>
+        <!-- EDIT: Speaker name and date -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+          <div class="s-avatar" style="width:40px;height:40px;font-size:0.8rem;">BS</div>
+          <div>
+            <div style="font-size:0.88rem;color:var(--text);font-weight:500;">Bishop David Ssekamatte</div>
+            <div style="font-size:0.75rem;color:var(--text-mute);">Sunday May 5, 2026 · 61 min</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <!-- EDIT: Replace VIDEO_ID_1 to match the featured video above -->
+          <button class="btn btn-gold" style="font-size:0.72rem;" onclick="openModal('VbOywcy0mEw','When God Seems Silent')">▶ Watch Now</button>
+          <a href="https://www.youtube.com/channel/UCZxMhW-ojeZyQ6Mqn5ZagTw" target="_blank" class="btn btn-outline" style="font-size:0.72rem;padding:12px 24px;">🎧 Full Channel</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- --------------------------------------------------------
+         FILTER BUTTONS
+         EDIT: Add or remove <button class="filter-btn"> items
+         -------------------------------------------------------- -->
+    <div class="filter-bar anim-up">
+      <button class="filter-btn active" data-filter="all">All Messages</button>
+      <button class="filter-btn" data-filter="faith">Faith</button>
+      <button class="filter-btn" data-filter="family">Family</button>
+      <button class="filter-btn" data-filter="prayer">Prayer</button>
+      <button class="filter-btn" data-filter="healing">Healing</button>
+      <button class="filter-btn" data-filter="kingdom">Kingdom</button>
+      <button class="filter-btn" data-filter="youth">Youth</button>
+    </div>
+
+    <!-- ============================================================
+         SERMONS GRID
+         EDIT: Each .sermon-card block below is one sermon.
+         To add a sermon: duplicate one card block & update:
+           data-category  → matches a filter-btn data-filter
+           data-yt-id     → YouTube video ID (11 chars after ?v=)
+           sermon-series  → series label text
+           h3             → sermon title
+           p              → short description
+           .s-avatar      → speaker initials
+           .s-name        → speaker full name
+           .s-dur         → duration e.g. 45:22
+         ============================================================ -->
+    <div class="sermons-grid" id="sermonsGrid">
+
+      <!-- SERMON 1 -->
+      <div class="sermon-card anim-up delay-1" data-category="family" data-yt-id="VMLHblgzdhg">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon3.avif" alt="Building a God-Centred Home" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Family &amp; Faith</div>
+          <h3>Building a God-Centred Home</h3>
+          <p>Practical wisdom for marriages and families navigating the modern world.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PM</div><div class="s-name">Pastor Mary</div></div>
+            <div class="s-dur">52:10</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 2 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2" data-category="prayer" data-yt-id="I2bcjB0qbVY">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon4.avif" alt="Praying Until Something Happens" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Prayer &amp; Intercession</div>
+          <h3>Praying Until Something Happens</h3>
+          <p>Breakthrough strategies in persistent, effective prayer.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PK</div><div class="s-name">Pastor Kenneth</div></div>
+            <div class="s-dur">45:38</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 3 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-3" data-category="kingdom" data-yt-id="TO_5o6Pqsjk">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon5.webp" alt="The Power of a Surrendered Life" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Kingdom Living</div>
+          <h3>The Power of a Surrendered Life</h3>
+          <p>How total surrender to God unlocks supernatural breakthrough.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">61:05</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 4 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-1" data-category="youth" data-yt-id="zsygDCV4RoQ">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon6.avif" alt="You Are More Than Enough" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Youth &amp; Identity</div>
+          <h3>You Are More Than Enough</h3>
+          <p>Discovering your God-given identity and purpose as a young person.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PK</div><div class="s-name">Pastor Kenneth</div></div>
+            <div class="s-dur">38:55</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 5 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2" data-category="healing" data-yt-id="hLorIVSxbsc">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon7.webp" alt="Healed to Heal Others" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Healing &amp; Wholeness</div>
+          <h3>Healed to Heal Others</h3>
+          <p>The ministry of divine healing and how to receive and give it freely.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PM</div><div class="s-name">Pastor Mary</div></div>
+            <div class="s-dur">49:20</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 6 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-3" data-category="faith" data-yt-id="qrDOcjBGFIM">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon8.webp" alt="The Generosity Principle" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Generosity</div>
+          <h3>The Generosity Principle</h3>
+          <p>Understanding God's economy and the blessing of cheerful giving.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">43:17</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 7 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-1" data-category="faith" data-yt-id="2MgaaUR-fq8">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon9.webp" alt="Walking by Faith Not by Sight" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Faith &amp; Trust</div>
+          <h3>Walking by Faith, Not by Sight</h3>
+          <p>Practical steps to living a life fully surrendered to God's promises.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">57:42</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 8 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2" data-category="kingdom" data-yt-id="wDjzMmyXEAE">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon10.avif" alt="Advancing the Kingdom" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Kingdom Advancement</div>
+          <h3>Advancing the Kingdom Here and Now</h3>
+          <p>How every believer is called to expand God's kingdom in everyday life.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PM</div><div class="s-name">Pastor Mary</div></div>
+            <div class="s-dur">48:30</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 9 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-3" data-category="prayer" data-yt-id="yRDkB1xrVBw">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon11.avif" alt="The Secret Place" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Prayer &amp; Devotion</div>
+          <h3>The Secret Place: Intimacy with God</h3>
+          <p>Cultivating a deep, consistent prayer life that transforms you from within.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PK</div><div class="s-name">Pastor Kenneth</div></div>
+            <div class="s-dur">44:15</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 10 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-1" data-category="youth" data-yt-id="Y9I0P-eezMM">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon12.webp" alt="Purpose in Your Youth" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Youth &amp; Purpose</div>
+          <h3>Don't Waste Your Youth</h3>
+          <p>A bold call to young people to run hard after God in their prime years.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PK</div><div class="s-name">Pastor Kenneth</div></div>
+            <div class="s-dur">36:50</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 11 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2" data-category="healing" data-yt-id="h1BuCXcbK-4">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon13.webp" alt="Restoration of the Soul" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Healing &amp; Restoration</div>
+          <h3>Restoration of the Broken Soul</h3>
+          <p>God's promise to heal every wound, trauma, and broken place in your life.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PM</div><div class="s-name">Pastor Mary</div></div>
+            <div class="s-dur">53:08</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 12 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-3" data-category="family" data-yt-id="HppZCuhkl5Y">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon14.webp" alt="Raising Godly Children" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Family &amp; Parenting</div>
+          <h3>Raising Godly Children in a Broken World</h3>
+          <p>Biblical strategies for Christian parents in the modern age.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">59:22</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- === HIDDEN SERMONS (loads on "Load More") === -->
+
+      <!-- SERMON 13 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-1 hidden-sermon" style="display:none;" data-category="faith" data-yt-id="-RoJqtL_xgo">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon15.webp" alt="The Promises of God" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Faith &amp; Promises</div>
+          <h3>Standing on Every Promise</h3>
+          <p>How to hold firmly to God's word when everything around you shakes.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">55:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 14 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="kingdom" data-yt-id="KcLA-grUktc">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon16.avif" alt="Kingdom Authority" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Kingdom Authority</div>
+          <h3>Walk in Your Kingdom Authority</h3>
+          <p>Releasing the supernatural authority given to every believer in Christ.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PM</div><div class="s-name">Pastor Mary</div></div>
+            <div class="s-dur">47:11</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 15 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-3 hidden-sermon" style="display:none;" data-category="prayer" data-yt-id="EW4Nwf5ln-8">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon17.webp" alt="Fasting and Prayer" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Prayer &amp; Fasting</div>
+          <h3>The Discipline of Fasting</h3>
+          <p>Unlocking supernatural breakthroughs through intentional fasting and prayer.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PK</div><div class="s-name">Pastor Kenneth</div></div>
+            <div class="s-dur">41:30</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 16 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-1 hidden-sermon" style="display:none;" data-category="healing" data-yt-id="CtZIKaLckQQ">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon18.webp" alt="Wholeness in Christ" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Healing &amp; Wholeness</div>
+          <h3>Complete Wholeness in Christ</h3>
+          <p>Body, soul, and spirit — God's desire is your total wholeness.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">50:45</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 17 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="youth" data-yt-id="PUGV5aOjiMY">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon19.avif" alt="Guarding Your Heart" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Youth &amp; Purity</div>
+          <h3>Guard Your Heart Above All Things</h3>
+          <p>Navigating relationships, social media, and purity in a noisy world.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PK</div><div class="s-name">Pastor Kenneth</div></div>
+            <div class="s-dur">39:18</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 18 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-3 hidden-sermon" style="display:none;" data-category="family" data-yt-id="ZQC6VD6suag">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon20.avif" alt="Marriage on the Rock" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Marriage &amp; Love</div>
+          <h3>Building Your Marriage on the Rock</h3>
+          <p>A Christ-centred blueprint for a thriving, God-glorifying marriage.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">PM</div><div class="s-name">Pastor Mary</div></div>
+            <div class="s-dur">62:04</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 19 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-1 hidden-sermon" style="display:none;" data-category="faith" data-yt-id="eRzns_O_FPs">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon21.avif" alt="No Longer a Slave" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Freedom &amp; Identity</div>
+          <h3>No Longer a Slave to Fear</h3>
+          <p>Walking in the radical freedom and security of being a child of God.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">58:33</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERMON 20 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="kingdom" data-yt-id="NhOM0sxKghE">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon22.webp" alt="Called to Transform Nations" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Mission &amp; Nations</div>
+          <h3>Called to Transform Nations</h3>
+          <p>The Great Commission and Africa's role in the global harvest.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">64:19</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+      <!-- ── LOAD MORE BUTTON ── -->
+    <div class="load-more-wrap">
+      <button class="btn btn-outline" id="loadMoreBtn" style="padding:14px 40px;font-size:0.8rem;letter-spacing:0.15em;">
+        Load More Messages
+      </button>
+    </div>
+
+
+
+
+
+
+            <!-- SERMON 20 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="kingdom" data-yt-id="TcXNgGM7Wjk">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon23.webp" alt="Called to Transform Nations" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Mission &amp; Nations</div>
+          <h3>Called to Transform Nations</h3>
+          <p>The Great Commission and Africa's role in the global harvest.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">64:19</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+            <!-- SERMON 20 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="kingdom" data-yt-id="rJmQTC-kT5Y">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon24.webp" alt="Called to Transform Nations" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Mission &amp; Nations</div>
+          <h3>Called to Transform Nations</h3>
+          <p>The Great Commission and Africa's role in the global harvest.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">64:19</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+            <!-- SERMON 20 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="kingdom" data-yt-id="pKTvlxyoJrU">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon25.avif" alt="Called to Transform Nations" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Mission &amp; Nations</div>
+          <h3>Called to Transform Nations</h3>
+          <p>The Great Commission and Africa's role in the global harvest.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">64:19</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+            <!-- SERMON 20 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="kingdom" data-yt-id="fmniL4_AunY">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon26.avif" alt="Called to Transform Nations" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Mission &amp; Nations</div>
+          <h3>Called to Transform Nations</h3>
+          <p>The Great Commission and Africa's role in the global harvest.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">64:19</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+            <!-- SERMON 20 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="kingdom" data-yt-id="0_IFXdeAG2E">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon27.avif" alt="Called to Transform Nations" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Mission &amp; Nations</div>
+          <h3>Called to Transform Nations</h3>
+          <p>The Great Commission and Africa's role in the global harvest.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">64:19</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+            <!-- SERMON 20 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="kingdom" data-yt-id="uh9TkRIBJs4">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon28.avif" alt="Called to Transform Nations" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Mission &amp; Nations</div>
+          <h3>Called to Transform Nations</h3>
+          <p>The Great Commission and Africa's role in the global harvest.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">64:19</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+            <!-- SERMON 20 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="kingdom" data-yt-id="X-2NMxvBkSs">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon29.avif" alt="Called to Transform Nations" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Mission &amp; Nations</div>
+          <h3>Called to Transform Nations</h3>
+          <p>The Great Commission and Africa's role in the global harvest.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">64:19</div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+            <!-- SERMON 20 — EDIT VIDEO ID BELOW -->
+      <div class="sermon-card anim-up delay-2 hidden-sermon" style="display:none;" data-category="kingdom" data-yt-id="_82HY_YIlhU">
+        <div class="sermon-thumb">
+          <div class="yt-thumb-wrap">
+            <img src="sermon30.avif" alt="Called to Transform Nations" loading="lazy"/>
+          </div>
+          <div class="play-overlay"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="sermon-body">
+          <div class="sermon-series">Mission &amp; Nations</div>
+          <h3>Called to Transform Nations</h3>
+          <p>The Great Commission and Africa's role in the global harvest.</p>
+          <div class="sermon-footer">
+            <div class="speaker-row"><div class="s-avatar">BD</div><div class="s-name">Bishop David</div></div>
+            <div class="s-dur">64:19</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    
+    
+    
+    
+    
+    <!-- end .sermons-grid -->
+
+    <!-- ── LOAD MORE BUTTON ── -->
+    <div class="load-more-wrap">
+      <button class="btn btn-outline" id="loadMoreBtn" style="padding:14px 40px;font-size:0.8rem;letter-spacing:0.15em;">
+        Load More Messages
+      </button>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- ── YOUTUBE CHANNEL LINK ── -->
+    <div style="text-align:center;margin-top:24px;">
+      <p style="font-size:0.82rem;color:var(--text-mute);margin-bottom:12px;">Watch all our messages on YouTube</p>
+      <a href="https://www.youtube.com/channel/UCZxMhW-ojeZyQ6Mqn5ZagTw"
+         target="_blank" class="btn btn-gold" style="font-size:0.75rem;padding:14px 32px;">
+        🎬 Visit Our YouTube Channel
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     VIDEO MODAL
+     (Do not edit unless changing modal behaviour)
+     ============================================================ -->
+<div class="video-modal" id="videoModal">
+  <div class="video-modal-inner">
+    <div class="video-modal-close" id="modalClose">✕</div>
+    <iframe id="modalFrame" src="" title="Sermon Video"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="nav-footer.js"></script>
+<script src="shared.js"></script>
+<script>
+/* ============================================================
+   SERMONS PAGE SCRIPTS
+   ============================================================ */
+
+// ── FILTER BUTTONS ──
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.sermon-card').forEach(card => {
+      const match = filter === 'all' || card.dataset.category === filter;
+      card.style.display = match ? '' : 'none';
+    });
+  });
+});
+
+// ── CARD CLICK → MODAL ──
+document.querySelectorAll('.sermon-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const id = card.dataset.ytId;
+    const title = card.querySelector('h3').textContent;
+    if (id) openModal(id, title);
+  });
+});
+
+// ── MODAL OPEN / CLOSE ──
+function openModal(ytId, title) {
+  const modal = document.getElementById('videoModal');
+  const frame = document.getElementById('modalFrame');
+  frame.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`;
+  frame.title = title || 'Sermon';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('videoModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function closeModal() {
+  const modal = document.getElementById('videoModal');
+  const frame = document.getElementById('modalFrame');
+  frame.src = '';
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── LOAD MORE ──
+document.getElementById('loadMoreBtn').addEventListener('click', function() {
+  const hidden = document.querySelectorAll('.hidden-sermon');
+  hidden.forEach(el => {
+    el.style.display = '';
+    setTimeout(() => el.classList.add('visible'), 50);
+  });
+  this.style.display = 'none';
+});
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.anim-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+/* ================================================================
+   responsive-images.css — Mission Church Africa
+   Controls all image sizing, cropping, and layout across devices.
+   Link this file in every page: <link rel="stylesheet" href="responsive-images.css"/>
+   ================================================================ */
+
+
+/* ────────────────────────────────────────────────────────────────
+   1. GLOBAL IMAGE RESET
+   Makes sure NO image ever breaks outside its container.
+   ──────────────────────────────────────────────────────────────── */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;        /* preserves ratio by default */
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   2. HERO / FULL-WIDTH BACKGROUND IMAGES
+   These use background-image so the image fills without distorting.
+   ──────────────────────────────────────────────────────────────── */
+.page-hero-bg,
+.mhero-card .bg {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* On mobile, nudge hero focal point upward so faces don't get cut */
+@media (max-width: 768px) {
+  .page-hero-bg {
+    background-position: center 20%;
+  }
+  .mhero-card .bg {
+    background-position: center 30%;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   3. STORY / ABOUT SECTION — SIDE-BY-SIDE IMAGE GRIDS
+   The 2×2 photo collages that sit next to text blocks.
+   ──────────────────────────────────────────────────────────────── */
+
+/* Wrapper grid */
+.story-img-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Every photo in the story grid */
+.story-img-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center top;   /* keeps faces in frame */
+  border-radius: 4px;
+  border: 1px solid var(--rim);
+  box-shadow: var(--shadow);
+}
+
+/* Stagger effect — 2nd image down, 3rd image up */
+.story-img-grid img:nth-child(2) { margin-top: 30px; }
+.story-img-grid img:nth-child(3) { margin-top: -30px; }
+
+/* ── TABLET (≤ 900px) ── */
+@media (max-width: 900px) {
+  /* Stack the text + image layout vertically */
+  .story-layout {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  .story-img-grid {
+    grid-template-columns: 1fr 1fr;   /* keep 2 columns */
+    gap: 12px;
+  }
+
+  .story-img-grid img {
+    height: 180px;
+  }
+
+  /* Remove the stagger on tablet — avoids overflow */
+  .story-img-grid img:nth-child(2),
+  .story-img-grid img:nth-child(3) {
+    margin-top: 0;
+  }
+}
+
+/* ── MOBILE (≤ 600px) ── */
+@media (max-width: 600px) {
+  .story-img-grid {
+    grid-template-columns: 1fr;  /* single column on phone */
+  }
+
+  .story-img-grid img {
+    height: 220px;               /* taller on single column = fills screen nicely */
+    object-position: center 25%; /* pull up slightly for group shots */
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   4. INLINE SIDE-BY-SIDE: TEXT LEFT, IMAGES RIGHT (or vice versa)
+   Handles sections where images sit directly beside a text column.
+   ──────────────────────────────────────────────────────────────── */
+.side-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 4px;
+}
+
+/* On mobile these sections collapse to single column */
+@media (max-width: 900px) {
+  /* Any grid used for text+image layouts collapses */
+  [style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   5. MINISTRY CARD IMAGES (the fixed-height thumbnail on each card)
+   ──────────────────────────────────────────────────────────────── */
+.min-card-img {
+  height: 190px;
+  overflow: hidden;
+  position: relative;
+}
+
+.min-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;  /* prioritises faces / upper content */
+  transition: transform 0.55s ease;
+}
+
+.min-card:hover .min-card-img img {
+  transform: scale(1.08);
+}
+
+/* Smaller card images on tablet */
+@media (max-width: 960px) {
+  .min-card-img {
+    height: 160px;
+  }
+}
+
+/* Full-width card images on phone */
+@media (max-width: 600px) {
+  .min-card-img {
+    height: 200px;          /* taller = more breathing room on single column */
+  }
+  .min-card-img img {
+    object-position: center 20%;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   6. MINISTRY FEATURE BLOCKS (full-height side image beside text)
+   ──────────────────────────────────────────────────────────────── */
+.mf-img {
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+}
+
+.mf-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s ease;
+  /* Absolute fill so image always matches text column height */
+  position: absolute;
+  inset: 0;
+}
+
+.ministry-feature:hover .mf-img img {
+  transform: scale(1.06);
+}
+
+/* On tablet/mobile the feature becomes single column — image goes on top */
+@media (max-width: 960px) {
+  .ministry-feature,
+  .ministry-feature.reverse {
+    grid-template-columns: 1fr !important;
+    direction: ltr !important;
+  }
+
+  .mf-img {
+    min-height: 260px;
+    /* Switch from absolute-fill to normal flow */
+    position: relative;
+  }
+
+  .mf-img img {
+    position: static;   /* back to normal flow */
+    height: 260px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+}
+
+@media (max-width: 600px) {
+  .mf-img img {
+    height: 220px;
+  }
+  .mf-content {
+    padding: 28px 20px !important;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   7. LEADERSHIP / PASTOR CARDS
+   ──────────────────────────────────────────────────────────────── */
+.leader-img {
+  height: 260px;
+  overflow: hidden;
+}
+
+.leader-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;  /* keeps face visible */
+  transition: transform 0.5s ease;
+}
+
+.leader-card:hover .leader-img img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+  .leader-img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .leader-img {
+    height: 280px;   /* taller on single column */
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   8. PASTOR PROFILE — LARGE PORTRAIT
+   ──────────────────────────────────────────────────────────────── */
+.pastor-img-wrap img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 6px;
+}
+
+.pastor-img-accent {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 120px;
+  height: 120px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 3px solid white;
+  box-shadow: 0 8px 30px rgba(26,18,8,0.15);
+}
+
+.pastor-img-accent img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+@media (max-width: 900px) {
+  .pastor-profile {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  .pastor-img-wrap img {
+    height: 340px;
+  }
+
+  .pastor-img-accent {
+    bottom: -12px;
+    right: -12px;
+    width: 90px;
+    height: 90px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pastor-img-wrap img {
+    height: 280px;
+    object-position: center 15%;
+  }
+
+  .pastor-img-accent {
+    width: 70px;
+    height: 70px;
+    bottom: -8px;
+    right: -8px;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   9. VOLUNTEERS IMAGE GRID
+   ──────────────────────────────────────────────────────────────── */
+.volunteers-img-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.volunteers-img-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 4px;
+  border: 1px solid var(--rim);
+  box-shadow: 0 4px 20px rgba(26,18,8,0.07);
+}
+
+.volunteers-img-grid img:nth-child(2) { margin-top: 28px; }
+.volunteers-img-grid img:nth-child(3) { margin-top: -28px; }
+
+@media (max-width: 900px) {
+  .volunteers-section {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+
+  .volunteers-img-grid img:nth-child(2),
+  .volunteers-img-grid img:nth-child(3) {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .volunteers-img-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .volunteers-img-grid img {
+    height: 220px;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   10. MISSION / VISION / VALUES BOX IMAGES
+   Background images inside MVV cards, plus circular icon images
+   ──────────────────────────────────────────────────────────────── */
+.mvv-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.mvv-box-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.mvv-box-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.18;
+  transition: opacity 0.4s ease;
+}
+
+.mvv-box:hover .mvv-box-bg img {
+  opacity: 0.28;
+}
+
+.mvv-box-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Circular icon image inside MVV */
+.mvv-icon-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--gold);
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .mvv-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   11. AVATAR IMAGES (leader circles in cards and feature blocks)
+   ──────────────────────────────────────────────────────────────── */
+.min-avatar,
+.mf-leader-av {
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.min-avatar {
+  width: 30px;
+  height: 30px;
+}
+
+.mf-leader-av {
+  width: 44px;
+  height: 44px;
+}
+
+.min-avatar img,
+.mf-leader-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Ministry hero icon circles */
+.mhero-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold2);
+  box-shadow: 0 4px 20px rgba(184,134,11,0.4);
+  margin-bottom: 14px;
+}
+
+.mhero-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   12. MINISTRY HERO CARDS — the tall 3-column spotlight cards
+   ──────────────────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .ministry-hero-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .mhero-card {
+    height: 300px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mhero-card {
+    height: 260px;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   13. LEADERS GRID LAYOUT
+   ──────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .leaders-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .leaders-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .leader-img {
+    height: 300px;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   14. PAGE HERO HEIGHT — avoid too much blank space on phone
+   ──────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .page-hero {
+    height: 320px;
+    padding-bottom: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-hero {
+    height: 260px;
+    padding-bottom: 32px;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────────
+   15. GENERAL UTILITY — prevents ANY image from ever cropping
+   weirdly when inside a container not listed above.
+   ──────────────────────────────────────────────────────────────── */
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.img-contain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Force any img inside a fixed-height wrapper to fill it properly */
+[style*="height:"] > img:only-child,
+[style*="height:220px"] > img,
+[style*="height:260px"] > img,
+[style*="height:300px"] > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}

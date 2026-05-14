@@ -54,8 +54,8 @@
           </div>
         </li>
         <li><a href="sermons.html">Sermons</a></li>
-        <li><a href="events.html">Events</a></li>
-        <li><a href="give.html">Give</a></li>
+        <li><a href="index.html">Events</a></li>
+        <li><a href="contact.html">Give</a></li>
         <li><a href="contact.html" class="nav-cta">Visit Us</a></li>
       </ul>
     </div>
@@ -104,11 +104,11 @@
         <div class="footer-col">
           <h4>Connect</h4>
           <ul>
-            <li><a href="events.html">Events</a></li>
+            <li><a href="index.html">Events</a></li>
             <li><a href="contact.html">Visit Us</a></li>
             <li><a href="contact.html#prayer">Prayer Requests</a></li>
-            <li><a href="give.html">Give Online</a></li>
-            <li><a href="contact.html#volunteer">Volunteer</a></li>
+            <li><a href="contact.html">Give Online</a></li>
+            <li><a href="contact.html">Volunteer</a></li>
           </ul>
         </div>
 

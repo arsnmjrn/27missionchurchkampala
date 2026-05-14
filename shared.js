@@ -15,14 +15,7 @@ function initNav() {
     }, { passive: true });
   }
 
-  /* ── HAMBURGER ──────────────────────────────────────────────
-     FIX 1: stopPropagation — without this the click bubbles to
-             the document listener below and closes the menu
-             immediately after opening it (looks like nothing happened).
-     FIX 2: The hamburger in nav-footer.js is now a <button>, so
-             iOS Safari fires click on it reliably (divs need
-             cursor:pointer to receive clicks on iOS).
-  ──────────────────────────────────────────────────────────── */
+
   if (hamburger) {
     hamburger.addEventListener('click', (e) => {
       e.stopPropagation(); // ← critical fix
@@ -33,10 +26,7 @@ function initNav() {
     });
   }
 
-  /* ── NAV LINK CLICKS ────────────────────────────────────────
-     On mobile: top-level links with dropdowns toggle the
-     sub-menu. Plain links close the whole menu.
-  ──────────────────────────────────────────────────────────── */
+
   document.querySelectorAll('.nav-links > li > a').forEach(link => {
     link.addEventListener('click', (e) => {
       const li       = link.parentElement;
@@ -56,10 +46,7 @@ function initNav() {
     });
   });
 
-  /* ── CLOSE ON OUTSIDE CLICK ─────────────────────────────────
-     Fires on every document click. Returns early if menu is
-     already closed so there's no unnecessary work.
-  ──────────────────────────────────────────────────────────── */
+
   document.addEventListener('click', (e) => {
     if (!navLinks || !navLinks.classList.contains('open')) return;
     if (hamburger && hamburger.contains(e.target)) return; // handled above
